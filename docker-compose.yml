@@ -1,0 +1,20 @@
+services:
+  ontology:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+      API_TOKEN: ${API_TOKEN:?set API_TOKEN in .env}
+      READ_TOKEN: ${READ_TOKEN:-}
+      SEED_DEMO: ${SEED_DEMO:-0}
+      DATA_FILE: /data/ontology.json
+    volumes:
+      - ontologydata:/data
+    healthcheck:
+      test: ["CMD", "/app/ontology-server", "--healthcheck"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+volumes:
+  ontologydata:
